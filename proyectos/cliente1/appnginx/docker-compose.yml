@@ -14,6 +14,7 @@ services:
     volumes:
       - ./web:/var/www/html
       - ./logs:/root/logs
+      - ../../../common/keys/authorized_keys:/root/datos/id_rsa.pub:ro
     privileged: true
     networks:
       red-cliente1:
