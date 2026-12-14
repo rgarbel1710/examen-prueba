@@ -1,0 +1,26 @@
+name: roci-cliente1-js
+services:
+  js:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./docker/js/Dockerfile
+    image: rocigb/js:latest
+    container_name: ctjs-cliente1-roci
+    env_file:
+      - ./.env
+    ports:
+      - "8084:80"
+      - "3000:3000"
+      - "2227:22"
+    volumes:
+      - ./logs:/root/logs
+    privileged: true
+    networks:
+      red-js:
+        ipv4_address: 172.31.40.10
+
+networks:
+  red-js:
+    ipam:
+      config:
+        - subnet: 172.31.40.0/24
