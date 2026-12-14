@@ -1,0 +1,26 @@
+name: roci-cliente1-nginx
+services:
+  web:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./docker/nginx/Dockerfile
+    image: rocigb/nginx:latest
+    container_name: ctnginx-cliente1-roci
+    env_file:
+      - ./.env
+    ports:
+      - "8083:80"
+      - "2226:22"
+    volumes:
+      - ./web:/var/www/html
+      - ./logs:/root/logs
+    privileged: true
+    networks:
+      red-cliente1:
+        ipv4_address: 172.31.30.10
+
+networks:
+  red-cliente1:
+    ipam:
+      config:
+        - subnet: 172.31.30.0/24
